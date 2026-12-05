@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashCards</title>
+</head>
+<body>
+
+<p id="progress">Card 1 to 5</p>
+<h2 id="question">What does HTTP stand for?</h2>
+<p id="answer" style="display: none;">HyperText Transfer Protocol</p>
+
+<button id="showBtn"> Show Answer</button>
+<button id="nextBtn"> Next </button>
+
+</body>
+<script>
+    
+//the 5 flashcard
+const cards = [
+    {question: "What does HTTP stand for?", answer:"HYperText Transfer Protocol"},
+    {question: "What status code means 'Not found'?", answer:"404"},
+    {question: "What does CSS stand for?", answer:"Cascading Style Sheets"},
+    {question: "What does DOM stand for?", answer:"Document Object Model"},
+    {question: "What Python library do we use for HTTP requests?", answer: "requests" }
+];
+//keep track on what card we are on
+let currentIndex = 0;
+
+//show answer button
+document.getElementById("showBtn").addEventListener("click", function(){
+        document.getElementById("answer").style.display = "block";
+});
+//next button
+document.getElementById("nextBtn").addEventListener("click", function(){
+    
+    //Move to the next number
+    currentIndex = (currentIndex + 1) % cards.length;
+
+    //update the screen with the new card's info
+    document.getElementById("progress").textContent = `Card ${currentIndex +1} of ${cards.length}`;
+    document.getElementById("question").textContent = cards[currentIndex].question;
+    document.getElementById("answer").textContent = cards[currentIndex].answer;
+
+    //hide the first answer
+    document.getElementById("answer").style.display = "none";
+});
+
+</script>
+</html>
